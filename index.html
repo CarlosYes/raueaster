@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="pt-PT">
+<head>
+    <title>Radio Amigos Unidos - Páscoa Master 2026</title>
+    <meta charset="utf-8"/>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="icon" type="image/png" href="https://i.imgur.com/nNh98kV.png" />
+    
+    <style>
+        /* --- ESTILOS BASE --- */
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+        
+        body, html {
+            height: 100vh;
+            width: 100vw;
+            overflow: hidden;
+            background-color: #000;
+            background-image: url('https://i.imgur.com/xBuOzMX.jpeg');
+            background-repeat: no-repeat;
+            background-position: center;
+            background-size: 100% 100%;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+
+        /* --- TOQUE DE MESTRE: AURA DINÂMICA ATRÁS DO LOGO --- */
+        .logo-wrapper {
+            position: relative;
+            margin-top: 110px; 
+            margin-left: -450px; /* Mantendo o teu posicionamento exato */
+            z-index: 100;
+        }
+
+        .logo-aura {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            width: 350px;
+            height: 350px;
+            background: radial-gradient(circle, rgba(255,255,255,0.2) 0%, rgba(255,255,255,0) 70%);
+            border-radius: 50%;
+            z-index: -1;
+            animation: pulse-aura 4s ease-in-out infinite alternate;
+        }
+
+        .logo-top-Rau {
+            width: 320px;
+            filter: drop-shadow(0 0 15px rgba(255,255,255,0.7));
+            animation: floating-logo 4s ease-in-out infinite alternate;
+        }
+
+        /* --- COELHO IMAGUR --- */
+        .bunny-gif-container {
+            position: fixed;
+            bottom: 20px;
+            left: 20px;
+            z-index: 80;
+            width: 200px;
+            pointer-events: none;
+        }
+        .bunny-gif-container img {
+            width: 100%;
+            height: auto;
+            filter: drop-shadow(0 0 12px rgba(255,255,255,0.4));
+        }
+
+        /* --- BRILHOS ARCO-ÍRIS --- */
+        .petal-container {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 60;
+        }
+        .rainbow-sparkle {
+            position: absolute;
+            border-radius: 50%;
+            opacity: 0;
+            filter: blur(1px);
+            animation: rising linear infinite, rainbow-cycle linear infinite;
+        }
+
+        /* --- ANIMAÇÕES --- */
+        @keyframes pulse-aura {
+            from { transform: translate(-50%, -50%) scale(0.8); opacity: 0.3; }
+            to { transform: translate(-50%, -50%) scale(1.2); opacity: 0.6; }
+        }
+
+        @keyframes floating-logo {
+            from { transform: translateY(0); }
+            to { transform: translateY(-15px); }
+        }
+
+        @keyframes rising {
+            0% { transform: translateY(110vh) scale(0.5); opacity: 0; }
+            20% { opacity: 1; }
+            80% { opacity: 1; }
+            100% { transform: translateY(-10vh) scale(1.5); opacity: 0; }
+        }
+
+        @keyframes rainbow-cycle {
+            0%, 100% { background-color: #FF0000; box-shadow: 0 0 12px #FF0000; }
+            16% { background-color: #FF7F00; box-shadow: 0 0 12px #FF7F00; }
+            33% { background-color: #FFFF00; box-shadow: 0 0 12px #FFFF00; }
+            50% { background-color: #00FF00; box-shadow: 0 0 12px #00FF00; }
+            66% { background-color: #0000FF; box-shadow: 0 0 12px #0000FF; }
+            83% { background-color: #9400D3; box-shadow: 0 0 12px #9400D3; }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="logo-wrapper">
+        <div class="logo-aura"></div>
+        <img src="https://i.imgur.com/R3zxEUk.png" class="logo-top-Rau" alt="RAU Logo">
+    </div>
+
+    <div class="bunny-gif-container">
+        <img src="https://i.imgur.com/SmBu4lf.gif" alt="Coelhinho Rau">
+    </div>
+
+    <div class="petal-container" id="petal-pool"></div>
+
+    <script>
+        function createRainbowSparkles() {
+            const container = document.getElementById('petal-pool');
+            const sparkleCount = 60;
+
+            for (let i = 0; i < sparkleCount; i++) {
+                const sparkle = document.createElement('div');
+                sparkle.className = 'rainbow-sparkle';
+                
+                const randomPos = Math.random() * 100;
+                let horizontalPos;
+                if (randomPos < 35) {
+                    horizontalPos = Math.random() * 25;
+                } else if (randomPos < 70) {
+                    horizontalPos = 75 + (Math.random() * 25);
+                } else {
+                    horizontalPos = 25 + (Math.random() * 50);
+                    sparkle.style.opacity = "0.3";
+                }
+
+                sparkle.style.left = horizontalPos + 'vw';
+                const size = Math.random() * 8 + 4 + 'px';
+                sparkle.style.width = size;
+                sparkle.style.height = size;
+                
+                const riseDur = Math.random() * 6 + 5 + 's';
+                const colorDur = 3 + Math.random() * 2 + 's'; 
+                
+                sparkle.style.animationDuration = `${riseDur}, ${colorDur}`;
+                sparkle.style.animationDelay = `${Math.random() * 10}s, ${Math.random() * 10}s`;
+                
+                container.appendChild(sparkle);
+            }
+        }
+
+        createRainbowSparkles();
+
+        var message = "©arlos Copyright";
+        document.oncontextmenu = function(){ alert(message); return false; };
+        document.onselectstart = function(){ return false; };
+    </script> 
+</body>
+</html>
